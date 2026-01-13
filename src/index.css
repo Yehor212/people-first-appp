@@ -1,0 +1,243 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    /* ZenFlow - Warm Nature Palette */
+    --background: 45 30% 97%;
+    --foreground: 160 25% 15%;
+
+    --card: 45 35% 99%;
+    --card-foreground: 160 25% 15%;
+
+    --popover: 45 35% 99%;
+    --popover-foreground: 160 25% 15%;
+
+    --primary: 158 45% 42%;
+    --primary-foreground: 45 30% 98%;
+
+    --secondary: 45 40% 92%;
+    --secondary-foreground: 160 25% 25%;
+
+    --muted: 45 25% 93%;
+    --muted-foreground: 160 15% 45%;
+
+    --accent: 28 75% 65%;
+    --accent-foreground: 28 90% 15%;
+
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 45 25% 88%;
+    --input: 45 25% 88%;
+    --ring: 158 45% 42%;
+
+    --radius: 1rem;
+
+    /* Custom ZenFlow tokens */
+    --zen-gradient: linear-gradient(135deg, hsl(158 45% 42%), hsl(158 55% 55%));
+    --zen-gradient-warm: linear-gradient(135deg, hsl(28 75% 65%), hsl(38 80% 70%));
+    --zen-gradient-calm: linear-gradient(135deg, hsl(200 40% 50%), hsl(180 45% 55%));
+    --zen-gradient-sunset: linear-gradient(135deg, hsl(350 60% 65%), hsl(28 75% 65%));
+    --zen-gradient-hero: linear-gradient(180deg, hsl(45 30% 97%) 0%, hsl(158 30% 95%) 100%);
+    
+    --zen-shadow-soft: 0 4px 20px -4px hsl(158 45% 42% / 0.15);
+    --zen-shadow-card: 0 2px 12px -2px hsl(160 25% 15% / 0.08);
+    --zen-shadow-glow: 0 0 30px hsl(158 45% 42% / 0.2);
+
+    /* Mood colors */
+    --mood-great: 158 55% 45%;
+    --mood-good: 120 45% 50%;
+    --mood-okay: 45 70% 55%;
+    --mood-bad: 28 65% 55%;
+    --mood-terrible: 0 55% 55%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 160 20% 8%;
+    --foreground: 45 30% 95%;
+
+    --card: 160 18% 12%;
+    --card-foreground: 45 30% 95%;
+
+    --popover: 160 18% 12%;
+    --popover-foreground: 45 30% 95%;
+
+    --primary: 158 50% 50%;
+    --primary-foreground: 160 25% 8%;
+
+    --secondary: 160 15% 18%;
+    --secondary-foreground: 45 30% 90%;
+
+    --muted: 160 15% 18%;
+    --muted-foreground: 45 20% 60%;
+
+    --accent: 28 70% 55%;
+    --accent-foreground: 28 90% 95%;
+
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 160 15% 20%;
+    --input: 160 15% 20%;
+    --ring: 158 50% 50%;
+
+    --zen-gradient-hero: linear-gradient(180deg, hsl(160 20% 8%) 0%, hsl(160 25% 12%) 100%);
+    --zen-shadow-soft: 0 4px 20px -4px hsl(158 50% 50% / 0.2);
+    --zen-shadow-card: 0 2px 12px -2px hsl(0 0% 0% / 0.3);
+    --zen-shadow-glow: 0 0 30px hsl(158 50% 50% / 0.15);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Nunito', sans-serif;
+  }
+}
+
+@layer utilities {
+  .zen-gradient {
+    background: var(--zen-gradient);
+  }
+
+  .zen-gradient-warm {
+    background: var(--zen-gradient-warm);
+  }
+
+  .zen-gradient-calm {
+    background: var(--zen-gradient-calm);
+  }
+
+  .zen-gradient-sunset {
+    background: var(--zen-gradient-sunset);
+  }
+
+  .zen-gradient-hero {
+    background: var(--zen-gradient-hero);
+  }
+
+  .zen-shadow-soft {
+    box-shadow: var(--zen-shadow-soft);
+  }
+
+  .zen-shadow-card {
+    box-shadow: var(--zen-shadow-card);
+  }
+
+  .zen-shadow-glow {
+    box-shadow: var(--zen-shadow-glow);
+  }
+
+  .zen-text-gradient {
+    background: var(--zen-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-soft {
+    animation: pulse-soft 3s ease-in-out infinite;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.5s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.5s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.3s ease-out;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.5);
+}
